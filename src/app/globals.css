@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-manrope), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --color-[#0B1F33]: #0B1F33;
+  --color-[#1E5F74]: #1E5F74;
+  --color-[#D9A441]: #D9A441;
+  --color-[#F7F8FA]: #F7F8FA;
+
+  --shadow-himalayan: 0 10px 30px -10px rgba(11, 31, 51, 0.15);
+  --shadow-himalayan-lg: 0 20px 40px -15px rgba(11, 31, 51, 0.25);
+  --shadow-gold-glow: 0 0 25px rgba(217, 164, 65, 0.35);
+}
+
+:root {
+  --bg-current: #F7F8FA;
+  --fg-current: #0B1F33;
+  --muted-current: #4B5563;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-current: #06101B;
+    --fg-current: #F7F8FA;
+    --muted-current: #9CA3AF;
+  }
+}
+
+body {
+  background-color: var(--bg-current);
+  color: var(--fg-current);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Accessible Keyboard Focus Rings */
+:focus-visible {
+  outline: 2px solid #D9A441;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Glassmorphism Primitives */
+.glass-nav {
+  background: rgba(11, 31, 51, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(11, 31, 51, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Custom Text Gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #D9A441 0%, #F3E5AB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, #1E5F74 0%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Background Mesh Decorative Pattern */
+.bg-himalayan-mesh {
+  background-color: #0B1F33;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(30, 95, 116, 0.35) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, rgba(217, 164, 65, 0.25) 0px, transparent 50%);
+}
